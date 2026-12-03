@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-bottle: #0c3527;
+  --color-leaf: #1c9a5f;
+  --color-auto: #ffd21f;
+  --color-ink: #10231b;
+  --color-mist: #f3f7f1;
+  --color-moss: #587065;
+}
+
+@layer base {
+  body { @apply bg-mist text-ink antialiased; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 font-semibold transition disabled:opacity-50;
+}
+@utility btn-auto { @apply btn bg-auto text-ink hover:brightness-95 active:scale-95; }
+@utility btn-quiet { @apply btn border border-ink/20 hover:bg-ink/5; }
+@utility field { @apply w-full rounded-xl border border-ink/20 bg-white px-4 py-3; }
+
+/* A blank inside the search sentence */
+@utility blank {
+  @apply rounded-lg bg-auto px-2 py-0.5 font-bold;
+  field-sizing: content;
+  max-width: 100%;
+}
+
+/* --- Map --- */
+.route { stroke-dasharray: 1; animation: draw 0.9s ease-out; }
+.auto { offset-rotate: 0deg; animation: drive 7s 0.5s ease-in-out infinite backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes drive {
+  0% { offset-distance: 0%; opacity: 0; }
+  8%, 88% { opacity: 1; }
+  96%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route { animation: none; }
+  .auto { animation: none; offset-distance: 50%; }
+}

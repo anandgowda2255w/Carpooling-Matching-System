@@ -1,4 +1,6 @@
-# Daari
+# Carpooling Matching System
+
+カープーリングマッチングシステム
 
 Daari ("the way" in Kannada) is a carpooling app for Bengaluru. Drivers post the trip they are making anyway, and riders find the ones that pass close to them.
 

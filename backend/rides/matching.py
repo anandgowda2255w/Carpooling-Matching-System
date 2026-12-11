@@ -40,6 +40,8 @@ def duration(ride) -> timedelta:
 
 
 def match(ride, pickup, dropoff, wanted_at: datetime) -> Match | None:
+    if (ride.origin.lat, ride.origin.lng) == (ride.destination.lat, ride.destination.lng):
+        return None
     start, start_off = project(ride, pickup)
     end, end_off = project(ride, dropoff)
     pickup_at = ride.departs_at + duration(ride) * start

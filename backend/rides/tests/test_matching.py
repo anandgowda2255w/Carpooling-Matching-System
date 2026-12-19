@@ -26,3 +26,9 @@ class MatchingTests(SimpleTestCase):
         self.assertEqual(self.find(KORAMANGALA, MG_ROAD), [])
         self.assertEqual(self.find(MG_ROAD, WHITEFIELD), [])
         self.assertEqual(self.find(HEBBAL, E_CITY, NINE + timedelta(hours=2)), [])
+
+
+    def test_zero_length_ride_does_not_hide_a_valid_match(self):
+        broken = Obj(origin=HEBBAL, destination=Obj(**vars(HEBBAL)), departs_at=NINE)
+        valid = Obj(origin=HEBBAL, destination=E_CITY, departs_at=NINE)
+        self.assertEqual([m.ride for m in find_matches([broken, valid], HEBBAL, E_CITY, NINE)], [valid])

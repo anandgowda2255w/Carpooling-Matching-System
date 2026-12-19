@@ -29,7 +29,8 @@ class RideSerializer(serializers.ModelSerializer):
         return value
 
     def validate(self, data):
-        if data["origin"] == data["destination"]:
+        origin, destination = data["origin"], data["destination"]
+        if (origin.lat, origin.lng) == (destination.lat, destination.lng):
             raise serializers.ValidationError({"destination": "Choose two different places."})
         return data
 
